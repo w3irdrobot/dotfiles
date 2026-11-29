@@ -40,6 +40,7 @@ let
     "lazygit"
     "nix"
     "openssl"
+    "plasma"
     "signal"
     "ssh"
     "tailscale"
@@ -185,6 +186,13 @@ in
   home.activation = {
     batCache = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       run ${pkgs.bat}/bin/bat cache --build
+    '';
+    kestrelLockWallpaper = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      run /usr/bin/kwriteconfig6 --file kscreenlockerrc \
+        --group Greeter --group Wallpaper --group org.kde.image --group General \
+        --key Image "file://$HOME/.local/share/wallpapers/Kestrel-Perched.png"
+      run /usr/bin/kwriteconfig6 --file kscreenlockerrc \
+        --group Greeter --key WallpaperPlugin org.kde.image
     '';
     sshPermissions = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       run chmod 0700 "$HOME/.ssh"
