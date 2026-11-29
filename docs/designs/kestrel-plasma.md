@@ -30,6 +30,35 @@ tester. These captures show Fedora's stock panel and lock-screen clock.
 [Desktop capture](../../design-previews/kestrel/fedora-desktop.png) ·
 [Lock-screen capture](../../design-previews/kestrel/fedora-lock.png).
 
+## Lock-screen fade after Plasma updates
+
+**Recheck the unlock prompt whenever Fedora updates `plasma-desktop` or
+`plasma-workspace`.** The first package owns the lock-screen layout and can
+replace the local edit. The second owns Breeze’s wallpaper effect and can
+change how it looks. The Kestrel patch sets the effect to 35% opacity while
+the clock and password field are visible. Home Manager selects the wallpaper.
+The fade is a separate, machine-wide edit.
+
+1. Open a preview with `/usr/libexec/kscreenlocker_greet --testing` and move
+   the mouse to show the password field. The perched bird should stay easy to
+   see and the clock and password field should stay crisp. Close the preview.
+2. If the heavy shade is back, run the following from the dotfiles checkout.
+   This reapplies the one-line edit only if the installed QML still matches.
+
+   ```bash
+   fade_patch="$PWD/patches/kestrel-lock-fade.patch"
+   lock_dir=/usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen
+   git -C "$lock_dir" apply --check "$fade_patch" &&
+     sudo git -C "$lock_dir" apply "$fade_patch"
+   ```
+
+3. Reopen the preview and check the prompt again. If the patch check fails,
+   inspect the `WallpaperFader` block in `$lock_dir/LockScreenUi.qml`. If it
+   already sets `opacity: 0.35`, the edit survived. If Fedora changed the
+   layout, leave the packaged file in place and review the patch against the
+   new version. To undo an applied patch, run
+   `sudo git -C "$lock_dir" apply -R "$fade_patch"`.
+
 ## Panel and launcher
 
 Use one slim panel flush with the top of the primary display, a faint lower

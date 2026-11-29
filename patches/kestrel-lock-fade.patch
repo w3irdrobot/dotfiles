@@ -1,0 +1,10 @@
+--- a/LockScreenUi.qml
++++ b/LockScreenUi.qml
+@@ -237,6 +237,7 @@
+         WallpaperFader {
+             anchors.fill: parent
+             state: lockScreenRoot.uiVisible ? "on" : "off"
++            opacity: 0.35
+             mainStack: mainStack
+             footer: footer
+             clock: clock

@@ -67,6 +67,8 @@ cloud                # shell with the cloud/k8s tools
 Roll back a bad switch with `home-manager generations` and run the older
 generation's `activate`.
 
+If you use Kestrel’s lighter lock screen, [recheck the fade after Plasma updates](docs/designs/kestrel-plasma.md#lock-screen-fade-after-plasma-updates).
+
 ### Adding things
 
 - **CLI tool:** add it to `home.packages` in `home.nix`, then `dotfiles switch`.
