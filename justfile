@@ -1,9 +1,10 @@
 default:
     @just --list
 
-# Apply home.nix (packages and config links).
+# Apply Home Manager and the system lock-screen fade.
 switch:
     home-manager switch --flake .
+    bash scripts/kestrel-lock-fade.sh
 
 # Update everything: Fedora packages, Flatpaks, pinned vendor apps, then nixpkgs
 # and Home Manager. Pulls first, and commits and pushes flake.lock if it moved.
@@ -13,7 +14,7 @@ update:
     flatpak update --user
     scripts/vendor-pins.sh install
     nix flake update
-    home-manager switch --flake .
+    just --justfile "{{justfile()}}" switch
     git diff --quiet -- flake.lock || { git commit -m "chore: update flake.lock" -- flake.lock && git push; }
     scripts/vendor-pins.sh check
 

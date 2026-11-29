@@ -37,27 +37,22 @@ tester. These captures show Fedora's stock panel and lock-screen clock.
 replace the local edit. The second owns Breeze’s wallpaper effect and can
 change how it looks. The Kestrel patch sets the effect to 35% opacity while
 the clock and password field are visible. Home Manager selects the wallpaper.
-The fade is a separate, machine-wide edit.
+After Home Manager finishes, `dotfiles switch` checks the installed layout.
+If the fade is already set, the check finishes without sudo. If the stock
+layout matches the patch, the script uses sudo to apply the machine-wide edit.
+`dotfiles update` runs the same switch after upgrading Fedora. If the layout
+has changed and neither check matches, the command reports the mismatch and
+stops. Review the patch against Fedora’s new `WallpaperFader` block.
 
-1. Open a preview with `/usr/libexec/kscreenlocker_greet --testing` and move
-   the mouse to show the password field. The perched bird should stay easy to
-   see and the clock and password field should stay crisp. Close the preview.
-2. If the heavy shade is back, run the following from the dotfiles checkout.
-   This reapplies the one-line edit only if the installed QML still matches.
+After an update, preview the result with `/usr/libexec/kscreenlocker_greet
+--testing` and move the mouse to show the password field. The perched bird
+should stay easy to see and the clock and password field should stay crisp.
+To undo the edit until the next switch, run this from the dotfiles checkout:
 
-   ```bash
-   fade_patch="$PWD/patches/kestrel-lock-fade.patch"
-   lock_dir=/usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen
-   git -C "$lock_dir" apply --check "$fade_patch" &&
-     sudo git -C "$lock_dir" apply "$fade_patch"
-   ```
-
-3. Reopen the preview and check the prompt again. If the patch check fails,
-   inspect the `WallpaperFader` block in `$lock_dir/LockScreenUi.qml`. If it
-   already sets `opacity: 0.35`, the edit survived. If Fedora changed the
-   layout, leave the packaged file in place and review the patch against the
-   new version. To undo an applied patch, run
-   `sudo git -C "$lock_dir" apply -R "$fade_patch"`.
+```bash
+sudo git -C /usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen \
+  apply -R "$PWD/patches/kestrel-lock-fade.patch"
+```
 
 ## Panel and launcher
 
