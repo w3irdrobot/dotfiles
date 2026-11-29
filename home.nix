@@ -196,6 +196,10 @@ in
       ExecStart = [
         "/usr/bin/plasma-apply-colorscheme Kestrel"
         "/usr/bin/plasma-apply-wallpaperimage %h/.local/share/wallpapers/Kestrel-Map-Peel.png"
+        (pkgs.writeShellScript "apply-kestrel-panel" ''
+          exec /usr/bin/qdbus-qt6 org.kde.plasmashell /PlasmaShell \
+            org.kde.PlasmaShell.evaluateScript "$(<${./plasma/kestrel-panel.js})"
+        '')
       ];
     };
     Install.WantedBy = [ "plasma-workspace.target" ];

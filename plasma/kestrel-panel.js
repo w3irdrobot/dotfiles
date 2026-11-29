@@ -1,8 +1,5 @@
 // Run inside plasmashell with the displays to configure connected.
 const batteryId = "org.w3irdrobot.kestrel.battery";
-if (!knownWidgetTypes.includes(batteryId)) {
-    throw new Error("Run dotfiles switch to install the Kestrel battery widget first.");
-}
 
 function widget(panel, name) {
     return panel.widgets(name)[0] || panel.addWidget(name);

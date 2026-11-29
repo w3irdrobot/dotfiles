@@ -56,9 +56,9 @@ sudo git -C /usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen 
 
 ## Panel and launcher
 
-To try the panel, run `dotfiles switch`, connect the displays you want to
-configure, then run `dotfiles panel` from your Plasma session. Rerun the panel
-command when you connect another display. It reuses an existing top panel or
+Run `dotfiles switch` to apply the panel to every connected display. Plasma
+also applies it at login. If you plug in another display later, rerun
+`dotfiles switch` to configure it. The layout reuses an existing top panel or
 taskbar on each screen and keeps the other widgets you’ve added. This first
 trial keeps the existing launcher until the Super shortcut moves to KRunner.
 [Fedora panel preview with the battery at 100%](../../design-previews/kestrel/fedora-top-panel.png).
