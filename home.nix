@@ -183,6 +183,22 @@ in
     '';
   };
 
+  systemd.user.services.kestrel-desktop = {
+    Unit = {
+      Description = "Apply Kestrel to the Plasma desktop";
+      After = [ "plasma-plasmashell.service" ];
+      Requisite = [ "plasma-plasmashell.service" ];
+    };
+    Service = {
+      Type = "oneshot";
+      ExecStart = [
+        "/usr/bin/plasma-apply-colorscheme Kestrel"
+        "/usr/bin/plasma-apply-wallpaperimage %h/.local/share/wallpapers/Kestrel-Map-Peel.png"
+      ];
+    };
+    Install.WantedBy = [ "plasma-workspace.target" ];
+  };
+
   home.activation = {
     batCache = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       run ${pkgs.bat}/bin/bat cache --build
@@ -193,6 +209,13 @@ in
         --key Image "file://$HOME/.local/share/wallpapers/Kestrel-Perched.png"
       run /usr/bin/kwriteconfig6 --file kscreenlockerrc \
         --group Greeter --key WallpaperPlugin org.kde.image
+    '';
+    # On a repeat switch the unit itself may be unchanged. Reapply the theme
+    # in the running session even if the user has selected another wallpaper.
+    kestrelDesktop = lib.hm.dag.entryAfter [ "reloadSystemd" ] ''
+      if /usr/bin/systemctl --user --quiet is-active plasma-plasmashell.service; then
+        run /usr/bin/systemctl --user start kestrel-desktop.service
+      fi
     '';
     sshPermissions = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       run chmod 0700 "$HOME/.ssh"

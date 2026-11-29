@@ -9,11 +9,11 @@ for the clock and unlock field. [Original Kestrel palette and color roles](https
 ## Colors and wallpapers
 
 Home Manager links the [KDE color scheme](../../files/plasma/.local/share/color-schemes/Kestrel.colors)
-and both wallpapers from the dotfiles checkout. Each `dotfiles switch`
-selects [Perched](../../files/wallpaper/.local/share/wallpapers/Kestrel-Perched.png)
-for the lock screen. Choose **Kestrel** in System Settings under Colors and
-pick [Map Peel](../../files/wallpaper/.local/share/wallpapers/Kestrel-Map-Peel.png)
-in the desktop wallpaper settings. Both PNGs contain just the illustration.
+and both wallpapers from the dotfiles checkout. Run `dotfiles switch` to select
+Kestrel and [Map Peel](../../files/wallpaper/.local/share/wallpapers/Kestrel-Map-Peel.png)
+in the running Plasma session and [Perched](../../files/wallpaper/.local/share/wallpapers/Kestrel-Perched.png)
+for the lock screen. The desktop picks up the same settings at Plasma login,
+including when you switch from a text console before signing in.
 Ghostty already has its own Kestrel theme.
 
 Views use the same dark slate as the terminal. Slightly lighter headers, sidebars
