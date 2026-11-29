@@ -100,6 +100,8 @@ in
       {
         # Lets plain `home-manager news`, `switch`, etc. find this flake.
         ".config/home-manager".source = config.lib.file.mkOutOfStoreSymlink dotfiles;
+        ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.battery".source =
+          link "plasma/kestrel-battery";
       }
     ]
   );

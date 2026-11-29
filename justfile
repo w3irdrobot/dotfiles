@@ -6,6 +6,10 @@ switch:
     home-manager switch --flake .
     bash scripts/kestrel-lock-fade.sh
 
+# Try the Kestrel top panel on each connected display.
+panel:
+    qdbus-qt6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$(cat plasma/kestrel-panel.js)"
+
 # Update everything: Fedora packages, Flatpaks, pinned vendor apps, then nixpkgs
 # and Home Manager. Pulls first, and commits and pushes flake.lock if it moved.
 update:

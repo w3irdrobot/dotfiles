@@ -56,8 +56,16 @@ sudo git -C /usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen 
 
 ## Panel and launcher
 
-Use one slim panel flush with the top of the primary display, a faint lower
-edge and a couple of pixels of vertical breathing room. Put numbered workspaces
+To try the panel, run `dotfiles switch`, connect the displays you want to
+configure, then run `dotfiles panel` from your Plasma session. Rerun the panel
+command when you connect another display. It reuses an existing top panel or
+taskbar on each screen and keeps the other widgets you’ve added. This first
+trial keeps the existing launcher until the Super shortcut moves to KRunner.
+[Fedora panel preview with the battery at 100%](../../design-previews/kestrel/fedora-top-panel.png).
+
+Use the same slim top panel on both displays when a second monitor is connected.
+Keep it flush with the top edge, with a faint lower border and a couple of
+pixels of vertical breathing room. Put numbered workspaces
 on the left and highlight only the current one. Omit window miniatures and
 occupancy dots. Show running tasks from this workspace and let an app on
 another workspace appear with a small rust mark when it requests attention.
@@ -82,5 +90,5 @@ window. Keep previews recognizable by wrapping onto a second row when needed.
 [Alt+Tab mockup](../../design-previews/kestrel/alt-tab.png).
 
 For now, every message notification an app sends gets a brief upper-right
-banner below the panel, including the sender and a one-line preview. The panel,
-switcher, notifications and lock-screen controls are follow-up implementation work.
+banner below the panel, including the sender and a one-line preview. The
+switcher, notifications and launcher shortcut are follow-up implementation work.
