@@ -55,6 +55,7 @@ function configurePanel(panel) {
     const right = spacers[1] || panel.addWidget(spacerId);
     const order = [pager, tasks, left, clock, right, tray, battery];
     order.forEach((item, index) => { item.index = index; });
+    panel.widgets("org.kde.plasma.kickoff").forEach(launcher => launcher.remove());
 }
 
 for (let screen = 0; screen < screenCount; ++screen) {

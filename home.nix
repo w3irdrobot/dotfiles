@@ -207,6 +207,7 @@ in
         "/usr/bin/plasma-apply-colorscheme Kestrel"
         "/usr/bin/plasma-apply-desktoptheme Kestrel"
         "/usr/bin/plasma-apply-wallpaperimage %h/.local/share/wallpapers/Kestrel-Map-Peel.png"
+        "${pkgs.python3.withPackages (ps: [ ps.dbus-python ])}/bin/python3 ${./plasma/krunner-shortcut.py}"
         (pkgs.writeShellScript "apply-kestrel-panel" ''
           exec /usr/bin/qdbus-qt6 org.kde.plasmashell /PlasmaShell \
             org.kde.PlasmaShell.evaluateScript "$(<${./plasma/kestrel-panel.js})"
@@ -217,6 +218,12 @@ in
   };
 
   home.activation = {
+    kestrelRunner = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      for runner in baloosearch krunner_recentdocuments krunner_placesrunner locations; do
+        run /usr/bin/kwriteconfig6 --notify --file krunnerrc --group Plugins \
+          --key "''${runner}Enabled" --type bool false
+      done
+    '';
     batCache = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       run ${pkgs.bat}/bin/bat cache --build
     '';

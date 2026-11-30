@@ -59,8 +59,7 @@ sudo git -C /usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen 
 Run `dotfiles switch` to apply the panel to every connected display. Plasma
 also applies it at login. If you plug in another display later, rerun
 `dotfiles switch` to configure it. The layout reuses an existing top panel or
-taskbar on each screen and keeps the other widgets you’ve added. This first
-trial keeps the existing launcher until the Super shortcut moves to KRunner.
+taskbar on each screen and removes its Kickoff button once Super opens KRunner.
 [Fedora panel preview with the battery at 100%](../../design-previews/kestrel/fedora-top-panel.png).
 
 Use the same 38 px panel on both displays, flush with the top edge. The
@@ -95,4 +94,4 @@ window. Keep previews recognizable by wrapping onto a second row when needed.
 
 For now, every message notification an app sends gets a brief upper-right
 banner below the panel, including the sender and a one-line preview. The
-switcher, notifications and launcher shortcut are follow-up implementation work.
+switcher and notifications are follow-up implementation work.
