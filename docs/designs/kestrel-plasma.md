@@ -86,12 +86,13 @@ drops the Kickoff button and pinned launchers shown in the earlier mockups.
 
 ## Switching windows and notifications
 
-Use a thin dusty-blue outline for the focused window. Alt+Tab shows thumbnails
-with small icons and window titles for the current workspace, including
-minimized windows. Order them by recent use so one tap returns to the previous
-window. Keep previews recognizable by wrapping onto a second row when needed.
-[Alt+Tab mockup](../../design-previews/kestrel/alt-tab.png).
+Tap Alt+Tab to return to the previous window. Hold Alt and press Tab to browse
+the current workspace in order of recent use, including minimized windows.
+Each preview has a small app icon and a window title. The app name appears
+when it adds information. A dusty-blue outline marks the selection and the
+grid wraps when a row fills. `dotfiles switch` selects Kestrel Thumbnails in
+KWin. [Fedora Alt+Tab preview](../../design-previews/kestrel/fedora-alt-tab.png).
 
 For now, every message notification an app sends gets a brief upper-right
 banner below the panel, including the sender and a one-line preview. The
-switcher and notifications are follow-up implementation work.
+focused-window outline and notifications are follow-up implementation work.

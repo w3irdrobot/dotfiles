@@ -1,0 +1,10 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Id": "kestrel",
+        "Name": "Kestrel Thumbnails",
+        "Description": "Window previews with app names and titles",
+        "Icon": "preferences-system-windows-switcher-thumbnail-grid"
+    },
+    "X-Plasma-API": "declarativeappletscript"
+}

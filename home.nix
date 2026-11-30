@@ -100,6 +100,7 @@ in
       {
         # Lets plain `home-manager news`, `switch`, etc. find this flake.
         ".config/home-manager".source = config.lib.file.mkOutOfStoreSymlink dotfiles;
+        ".local/share/kwin/tabbox/kestrel".source = ./plasma/kestrel-switcher;
         ".local/share/plasma/desktoptheme/Kestrel".source =
           pkgs.runCommandLocal "kestrel-plasma-style" { nativeBuildInputs = [ pkgs.libxslt ]; }
             ''
@@ -204,6 +205,7 @@ in
     Service = {
       Type = "oneshot";
       ExecStart = [
+        "/usr/bin/qdbus-qt6 org.kde.KWin /KWin org.kde.KWin.reconfigure"
         "/usr/bin/plasma-apply-colorscheme Kestrel"
         "/usr/bin/plasma-apply-desktoptheme Kestrel"
         "/usr/bin/plasma-apply-wallpaperimage %h/.local/share/wallpapers/Kestrel-Map-Peel.png"
@@ -218,6 +220,17 @@ in
   };
 
   home.activation = {
+    kestrelSwitcher = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      tabbox=(/usr/bin/kwriteconfig6 --file kwinrc --group TabBox --key)
+      run "''${tabbox[@]}" LayoutName kestrel
+      run "''${tabbox[@]}" ShowTabBox true
+      run "''${tabbox[@]}" DesktopMode 1       # Current workspace
+      run "''${tabbox[@]}" ApplicationsMode 0  # Each window gets a preview
+      run "''${tabbox[@]}" MinimizedMode 0     # Include minimized windows
+      run "''${tabbox[@]}" OrderMinimizedMode 0
+      run "''${tabbox[@]}" SwitchingMode 0     # Most recently used first
+      run "''${tabbox[@]}" ShowDesktopMode 0   # Only windows in the list
+    '';
     kestrelRunner = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       for runner in baloosearch krunner_recentdocuments krunner_placesrunner locations; do
         run /usr/bin/kwriteconfig6 --notify --file krunnerrc --group Plugins \
@@ -236,7 +249,7 @@ in
     '';
     # On a repeat switch the unit itself may be unchanged. Reapply the theme
     # in the running session even if the user has selected another wallpaper.
-    kestrelDesktop = lib.hm.dag.entryAfter [ "reloadSystemd" ] ''
+    kestrelDesktop = lib.hm.dag.entryAfter [ "reloadSystemd" "kestrelSwitcher" ] ''
       if /usr/bin/systemctl --user --quiet is-active plasma-plasmashell.service; then
         run /usr/bin/systemctl --user start kestrel-desktop.service
       fi
