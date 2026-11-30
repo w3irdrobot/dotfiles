@@ -58,8 +58,8 @@ sudo git -C /usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen 
 Run `dotfiles switch` to apply the panel to every connected display. Plasma
 also applies it at login. If you plug in another display later, rerun
 `dotfiles switch` to configure it. The layout reuses an existing top panel or
-taskbar on each screen and removes its Kickoff button once Super opens KRunner.
-[Fedora panel preview with the battery at 100%](../../design-previews/kestrel/fedora-top-panel.png).
+taskbar on each screen. It removes Kickoff and Peek at Desktop.
+[Fedora panel preview](../../design-previews/kestrel/fedora-gold-date-panel.png).
 
 Use the same 38 px panel on both displays, flush with the top edge. The
 lighter slate surface and a one-pixel blue-gray rule separate it from a
@@ -73,12 +73,13 @@ this workspace and let an app on another workspace appear with a small rust
 mark when it requests attention.
 Clicking it should take you straight to that window.
 
-Keep the time centered with the short date immediately to its left on the same
-line. Use compact type comparable to Dolphin's sidebar labels. Keep Bitwarden
-visible on the right, put Element and Discord in the overflow, and show a
-readable battery percentage even at full charge. Add a small bolt while
-charging. An always-visible number is the first behavior to verify in the
-panel slice. [Panel spacing and typography mockup](../../design-previews/kestrel/primary-display-tight-clock.png).
+Center the clock and set the short date immediately to its left in muted gold
+(`#E5BF8D`). The Kestrel clock uses KDE's Digital Clock from the pinned Plasma
+source so the date and time share one calendar button. Use compact type
+comparable to Dolphin's sidebar labels. Show the battery percentage before the
+system tray, even at full charge, with a small bolt while charging. Keep
+Bitwarden visible, put Element and Discord in the overflow, and leave the
+hidden-icons chevron at the far right.
 
 Super opens KRunner ready for typing. Exclude file matches. The agreed panel
 drops the Kickoff button and pinned launchers shown in the earlier mockups.

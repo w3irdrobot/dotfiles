@@ -143,6 +143,20 @@ in
         '';
         ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.battery".source =
           link "plasma/kestrel-battery";
+        ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.clock".source =
+          pkgs.runCommandLocal "kestrel-digital-clock" { nativeBuildInputs = [ pkgs.jq ]; }
+            ''
+              tar -xf ${pkgs.kdePackages.plasma-workspace.src} --strip-components=3 \
+                --wildcards '*/applets/digital-clock/*'
+              mkdir -p "$out/contents/"{ui,config}
+              mv config.qml main.xml "$out/contents/config/"
+              mv *.qml "$out/contents/ui/"
+              substituteInPlace "$out/contents/ui/DigitalClock.qml" \
+                --replace-fail 'id: dateLabel' 'id: dateLabel
+                          color: "#e5bf8d"'
+              jq '.KPackageStructure = "Plasma/Applet" | .KPlugin.Id = "org.w3irdrobot.kestrel.clock"
+                | .KPlugin.Name = "Kestrel Digital Clock"' metadata.json > "$out/metadata.json"
+            '';
         ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.messagepreviews" = {
           source = ./plasma/kestrel-message-previews;
           onChange = ''
@@ -263,8 +277,16 @@ in
         "/usr/bin/plasma-apply-wallpaperimage %h/.local/share/wallpapers/Kestrel-Map-Peel.png"
         "${pkgs.python3.withPackages (ps: [ ps.dbus-python ])}/bin/python3 ${./plasma/krunner-shortcut.py}"
         (pkgs.writeShellScript "apply-kestrel-panel" ''
-          exec /usr/bin/qdbus-qt6 org.kde.plasmashell /PlasmaShell \
-            org.kde.PlasmaShell.evaluateScript "$(<${./plasma/kestrel-panel.js})"
+          panel=(/usr/bin/qdbus-qt6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript)
+          # KPackage can keep the pre-switch applet list for 20 seconds after login.
+          for attempt in {1..25}; do
+            if [[ $("''${panel[@]}" 'print(knownWidgetTypes.includes("org.w3irdrobot.kestrel.clock"))') == true ]]; then
+              exec "''${panel[@]}" "$(<${./plasma/kestrel-panel.js})"
+            fi
+            sleep 1
+          done
+          echo "Plasma could not find the Kestrel Digital Clock" >&2
+          exit 1
         '')
       ];
     };

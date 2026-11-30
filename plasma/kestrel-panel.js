@@ -5,6 +5,23 @@ function widget(panel, name) {
     return panel.widgets(name)[0] || panel.addWidget(name);
 }
 
+function panelClock(panel) {
+    const stock = panel.widgets("org.kde.plasma.digitalclock")[0];
+    const clock = widget(panel, "org.w3irdrobot.kestrel.clock");
+    if (stock) {
+        stock.currentConfigGroup = ["Appearance"];
+        clock.currentConfigGroup = ["Appearance"];
+        for (const key of stock.configKeys) {
+            const list = key === "selectedTimeZones" || key === "enabledCalendarPlugins";
+            clock.writeConfig(key, stock.readConfig(key, list ? [] : ""));
+        }
+        const shortcut = stock.globalShortcut;
+        stock.remove();
+        if (shortcut) clock.globalShortcut = shortcut;
+    }
+    return clock;
+}
+
 function configureTray(tray) {
     const shown = ["Bitwarden_status_icon_1"];
     const hidden = ["discord_status_icon_1", "Element_status_icon_1", "org.kde.plasma.battery"];
@@ -36,7 +53,7 @@ function configurePanel(panel) {
     tasks.writeConfig("fill", false);
     tasks.writeConfig("showOnlyCurrentDesktop", true);
 
-    const clock = widget(panel, "org.kde.plasma.digitalclock");
+    const clock = panelClock(panel);
     clock.currentConfigGroup = ["Appearance"];
     clock.writeConfig("showDate", true);
     clock.writeConfig("dateFormat", "custom");
@@ -50,12 +67,20 @@ function configurePanel(panel) {
     configureTray(tray);
     const battery = widget(panel, batteryId);
     const spacerId = "org.kde.plasma.panelspacer";
-    const spacers = panel.widgets(spacerId);
+    const spacers = panel.widgets(spacerId).sort((a, b) => a.index - b.index);
     const left = spacers[0] || panel.addWidget(spacerId);
     const right = spacers[1] || panel.addWidget(spacerId);
-    const order = [pager, tasks, left, clock, right, tray, battery];
-    order.forEach((item, index) => { item.index = index; });
-    panel.widgets("org.kde.plasma.kickoff").forEach(launcher => launcher.remove());
+    for (const id of ["org.kde.plasma.kickoff", "org.kde.plasma.showdesktop"]) {
+        panel.widgets(id).forEach(item => item.remove());
+    }
+    const start = [pager, tasks, left, clock, right];
+    const managed = start.concat([battery, tray]).map(item => item.id);
+    const extras = panel.widgets().filter(item => !managed.includes(item.id))
+        .sort((a, b) => a.index - b.index);
+    // Position everything before the tray. Plasma clamps a direct move to the last slot.
+    start.concat(extras, [battery]).forEach((item, index) => {
+        if (item.index !== index) item.index = index;
+    });
 }
 
 for (let screen = 0; screen < screenCount; ++screen) {
