@@ -67,8 +67,10 @@ maximized window’s title bar. Task buttons have 3 px of breathing room above
 and below their painted backgrounds. [Fedora comparison, before above and
 after below](../../design-previews/kestrel/panel-padding-comparison.png).
 
-Put numbered workspaces
-on the left and highlight only the current one. Omit window miniatures and
+Put numbered workspaces on the left. A short burnt-orange underline marks the
+current number against its blue highlight. The pager uses its usual hover
+style while the pointer is over a number. [Fedora pager preview](../../design-previews/kestrel/fedora-workspace-underline.png).
+Omit window miniatures and
 occupancy dots. Show running tasks from this workspace and let an app on
 another workspace appear with a small rust mark when it requests attention.
 Clicking it should take you straight to that window.

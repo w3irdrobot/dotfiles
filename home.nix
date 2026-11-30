@@ -133,7 +133,16 @@ in
               ln -s ../../widgets/panel-background.svg "$out/solid/widgets/panel-background.svg"
               tar -xOf ${pkgs.kdePackages.libplasma.src} --wildcards '*/src/desktoptheme/breeze/widgets/tasks.svg' |
                 xsltproc ${./plasma/task-insets.xsl} - > "$out/widgets/tasks.svg"
+              tar -xOf ${pkgs.kdePackages.libplasma.src} --wildcards '*/src/desktoptheme/breeze/widgets/pager.svg' |
+                xsltproc ${./plasma/pager-underline.xsl} - > "$out/widgets/pager.svg"
             '';
+        ".local/share/plasma/desktoptheme/Kestrel".onChange = ''
+          if /usr/bin/systemctl --user --quiet is-active plasma-plasmashell.service; then
+            # Plasma keeps using the old artwork when its selected style has the same name.
+            /usr/bin/qdbus-qt6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
+              'if (theme === "Kestrel") { theme = "default"; theme = "Kestrel"; }'
+          fi
+        '';
         ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.battery".source =
           link "plasma/kestrel-battery";
         ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.messagepreviews" = {
