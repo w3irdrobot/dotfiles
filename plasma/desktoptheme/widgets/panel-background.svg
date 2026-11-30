@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+  <!-- A flush slate surface with a one-pixel rule below the widgets. -->
+  <g fill="#293442">
+    <rect id="center" x="1" y="1" width="16" height="16"/>
+    <rect id="top" x="1" width="16" height="1"/>
+    <rect id="left" y="1" width="1" height="16"/>
+    <rect id="right" x="17" y="1" width="1" height="16"/>
+    <rect id="topleft" width="1" height="1"/>
+    <rect id="topright" x="17" width="1" height="1"/>
+  </g>
+  <g fill="#465568">
+    <rect id="bottom" x="1" y="17" width="16" height="1"/>
+    <rect id="bottomleft" y="17" width="1" height="1"/>
+    <rect id="bottomright" x="17" y="17" width="1" height="1"/>
+  </g>
+  <g fill="#ff00ff">
+    <rect id="hint-top-margin" x="22" y="1" width="1" height="7"/>
+    <rect id="hint-bottom-margin" x="22" y="10" width="1" height="7"/>
+    <rect id="hint-left-margin" x="1" y="22" width="4" height="1"/>
+    <rect id="hint-right-margin" x="13" y="22" width="4" height="1"/>
+  </g>
+</svg>

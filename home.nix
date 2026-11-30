@@ -100,6 +100,16 @@ in
       {
         # Lets plain `home-manager news`, `switch`, etc. find this flake.
         ".config/home-manager".source = config.lib.file.mkOutOfStoreSymlink dotfiles;
+        ".local/share/plasma/desktoptheme/Kestrel".source =
+          pkgs.runCommandLocal "kestrel-plasma-style" { nativeBuildInputs = [ pkgs.libxslt ]; }
+            ''
+              cp -r ${./plasma/desktoptheme} "$out"
+              chmod -R u+w "$out"
+              mkdir -p "$out/solid/widgets"
+              ln -s ../../widgets/panel-background.svg "$out/solid/widgets/panel-background.svg"
+              tar -xOf ${pkgs.kdePackages.libplasma.src} --wildcards '*/src/desktoptheme/breeze/widgets/tasks.svg' |
+                xsltproc ${./plasma/task-insets.xsl} - > "$out/widgets/tasks.svg"
+            '';
         ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.battery".source =
           link "plasma/kestrel-battery";
       }
@@ -195,6 +205,7 @@ in
       Type = "oneshot";
       ExecStart = [
         "/usr/bin/plasma-apply-colorscheme Kestrel"
+        "/usr/bin/plasma-apply-desktoptheme Kestrel"
         "/usr/bin/plasma-apply-wallpaperimage %h/.local/share/wallpapers/Kestrel-Map-Peel.png"
         (pkgs.writeShellScript "apply-kestrel-panel" ''
           exec /usr/bin/qdbus-qt6 org.kde.plasmashell /PlasmaShell \

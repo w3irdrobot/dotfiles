@@ -1,0 +1,9 @@
+{
+    "KPlugin": {
+        "Id": "Kestrel",
+        "Name": "Kestrel",
+        "Description": "Kestrel panel surfaces with Breeze widgets",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "5.0"
+}

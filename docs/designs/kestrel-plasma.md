@@ -63,9 +63,13 @@ taskbar on each screen and keeps the other widgets you’ve added. This first
 trial keeps the existing launcher until the Super shortcut moves to KRunner.
 [Fedora panel preview with the battery at 100%](../../design-previews/kestrel/fedora-top-panel.png).
 
-Use the same slim top panel on both displays when a second monitor is connected.
-Keep it flush with the top edge, with a faint lower border and a couple of
-pixels of vertical breathing room. Put numbered workspaces
+Use the same 38 px panel on both displays, flush with the top edge. The
+lighter slate surface and a one-pixel blue-gray rule separate it from a
+maximized window’s title bar. Task buttons have 3 px of breathing room above
+and below their painted backgrounds. [Fedora comparison, before above and
+after below](../../design-previews/kestrel/panel-padding-comparison.png).
+
+Put numbered workspaces
 on the left and highlight only the current one. Omit window miniatures and
 occupancy dots. Show running tasks from this workspace and let an app on
 another workspace appear with a small rust mark when it requests attention.

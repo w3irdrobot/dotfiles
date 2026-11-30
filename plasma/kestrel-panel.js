@@ -21,7 +21,7 @@ function configureTray(tray) {
 function configurePanel(panel) {
     panel.location = "top";
     panel.floating = false;
-    panel.height = 32;
+    panel.height = 38;
     panel.lengthMode = "fill";
 
     const pager = widget(panel, "org.kde.plasma.pager");
