@@ -19,7 +19,7 @@ void main()
     float aa = max(fwidth(distance), 0.001);
     float line = 1.0 - smoothstep(0.5 - aa * 0.5, 0.5 + aa * 0.5, abs(distance + 0.5));
     if (line == 0.0) discard;
-    const vec3 burntOrange = vec3(200.0, 107.0, 52.0) / 255.0;
-    vec4 color = sourceEncodingToNitsInDestinationColorspace(vec4(burntOrange, 1.0));
+    const vec3 dustyBlue = vec3(138.0, 168.0, 197.0) / 255.0;
+    vec4 color = sourceEncodingToNitsInDestinationColorspace(vec4(dustyBlue, 1.0));
     fragColor = nitsToDestinationEncoding(color) * (line * windowOpacity);
 }
