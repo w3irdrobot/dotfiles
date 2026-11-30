@@ -100,6 +100,29 @@ in
       {
         # Lets plain `home-manager news`, `switch`, etc. find this flake.
         ".config/home-manager".source = config.lib.file.mkOutOfStoreSymlink dotfiles;
+        ".local/share/kwin/effects/kestrel-focus" = {
+          source = ./plasma/kestrel-focus;
+          onChange = ''
+            if /usr/bin/systemctl --user --quiet is-active plasma-kwin_wayland.service; then
+              (
+                effects=(/usr/bin/qdbus-qt6 org.kde.KWin /Effects)
+                if [[ $("''${effects[@]}" org.kde.kwin.Effects.isEffectLoaded kestrel-focus) == true ]]; then
+                  "''${effects[@]}" org.kde.kwin.Effects.unloadEffect kestrel-focus
+                fi
+                # KPackage can cache the old effect list for the first 20 seconds after login.
+                for attempt in {1..25}; do
+                  if [[ $("''${effects[@]}" org.kde.kwin.Effects.loadEffect kestrel-focus) == true ||
+                        $("''${effects[@]}" org.kde.kwin.Effects.isEffectLoaded kestrel-focus) == true ]]; then
+                    exit 0
+                  fi
+                  sleep 1
+                done
+                echo "KWin could not load the Kestrel focus outline" >&2
+                exit 1
+              )
+            fi
+          '';
+        };
         ".local/share/kwin/tabbox/kestrel".source = ./plasma/kestrel-switcher;
         ".local/share/plasma/desktoptheme/Kestrel".source =
           pkgs.runCommandLocal "kestrel-plasma-style" { nativeBuildInputs = [ pkgs.libxslt ]; }
@@ -242,6 +265,10 @@ in
   };
 
   home.activation = {
+    kestrelFocus = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      run /usr/bin/kwriteconfig6 --file breezerc --group Common --key OutlineEnabled --type bool false
+      run /usr/bin/kwriteconfig6 --file kwinrc --group Plugins --key kestrel-focusEnabled --type bool true
+    '';
     kestrelNotifications = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       notifications=(/usr/bin/kwriteconfig6 --notify --file plasmanotifyrc --group Notifications --key)
       run "''${notifications[@]}" PopupPosition TopRight
@@ -277,7 +304,7 @@ in
     '';
     # On a repeat switch the unit itself may be unchanged. Reapply the theme
     # in the running session even if the user has selected another wallpaper.
-    kestrelDesktop = lib.hm.dag.entryAfter [ "reloadSystemd" "kestrelSwitcher" ] ''
+    kestrelDesktop = lib.hm.dag.entryAfter [ "reloadSystemd" "kestrelSwitcher" "kestrelFocus" ] ''
       if /usr/bin/systemctl --user --quiet is-active plasma-plasmashell.service; then
         run /usr/bin/systemctl --user start kestrel-desktop.service
       fi

@@ -18,8 +18,7 @@ Ghostty already has its own Kestrel theme.
 
 Views use the same dark slate as the terminal. Slightly lighter headers, sidebars
 and buttons separate controls from content. Selections pair a blue-gray fill
-with cream text. Dusty blue outlines mark keyboard focus. The window decoration
-and smoky blue-gray folder icons are separate design choices to check in Plasma.
+with cream text. Dusty blue outlines mark keyboard focus. Folders use smoky blue-gray icons.
 [Window focus mockup](../../design-previews/kestrel/blue-window-focus.png) ·
 [Lock screen mockup](../../design-previews/kestrel/lock-screen-clock.png).
 
@@ -100,4 +99,10 @@ history keep their full text. Chat and mail categories and the desktop’s usual
 messaging apps get the short preview. Critical alerts use Plasma’s normal layout.
 [Fedora message banner](../../design-previews/kestrel/fedora-message-banner.png).
 
-The focused-window outline is follow-up implementation work.
+A one-pixel dusty-blue outline follows the focused floating or tiled window.
+Maximized and fullscreen apps have a plain edge. Bring a smaller window in
+front and the outline follows it, including over a fullscreen app.
+`dotfiles switch` enables the Kestrel Window Focus effect in KWin.
+When the effect first loads, it treats a window already filling the whole
+work area as maximized until KWin reports a resize or maximize change.
+[KCalc over fullscreen Dolphin on Fedora](../../design-previews/kestrel/fedora-window-focus.png).
