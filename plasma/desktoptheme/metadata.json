@@ -3,7 +3,7 @@
         "Id": "Kestrel",
         "Name": "Kestrel",
         "Description": "Kestrel panel surfaces with Breeze widgets",
-        "Version": "1.1"
+        "Version": "1.2"
     },
     "X-Plasma-API": "5.0"
 }

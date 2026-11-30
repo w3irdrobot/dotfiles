@@ -133,8 +133,6 @@ in
               ln -s ../../widgets/panel-background.svg "$out/solid/widgets/panel-background.svg"
               tar -xOf ${pkgs.kdePackages.libplasma.src} --wildcards '*/src/desktoptheme/breeze/widgets/tasks.svg' |
                 xsltproc ${./plasma/task-insets.xsl} - > "$out/widgets/tasks.svg"
-              tar -xOf ${pkgs.kdePackages.libplasma.src} --wildcards '*/src/desktoptheme/breeze/widgets/pager.svg' |
-                xsltproc ${./plasma/pager-underline.xsl} - > "$out/widgets/pager.svg"
             '';
         ".local/share/plasma/desktoptheme/Kestrel".onChange = ''
           if /usr/bin/systemctl --user --quiet is-active plasma-plasmashell.service; then

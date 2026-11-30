@@ -1,8 +1,8 @@
 # Kestrel for KDE Plasma
 
-Kestrel uses slate window surfaces, warm off-white text and dusty blue for focus.
-Rust marks things that need attention. The desktop illustration shows a small
-kestrel peeling up a corner of a map to reveal the sky. On the lock screen, the
+Kestrel uses slate window surfaces, warm off-white text and dusty blue for selections.
+Burnt orange marks the focused window and things that need attention. The desktop
+illustration shows a small kestrel peeling up a corner of a map to reveal the sky. On the lock screen, the
 bird has finished the job and is perched on the fold, leaving room in the center
 for the clock and unlock field. [Original Kestrel palette and color roles](https://github.com/w3irdrobot/silentpaymentsdirectory/blob/master/docs/theme.md).
 
@@ -19,7 +19,7 @@ Ghostty already has its own Kestrel theme.
 Views use the same dark slate as the terminal. Slightly lighter headers, sidebars
 and buttons separate controls from content. Selections pair a blue-gray fill
 with cream text. Dusty blue outlines mark keyboard focus. Folders use smoky blue-gray icons.
-[Window focus mockup](../../design-previews/kestrel/blue-window-focus.png) ·
+[Early blue window focus mockup](../../design-previews/kestrel/blue-window-focus.png) ·
 [Lock screen mockup](../../design-previews/kestrel/lock-screen-clock.png).
 
 In an isolated Fedora 45 session, Plasma loaded the scheme and Map Peel,
@@ -67,12 +67,10 @@ maximized window’s title bar. Task buttons have 3 px of breathing room above
 and below their painted backgrounds. [Fedora comparison, before above and
 after below](../../design-previews/kestrel/panel-padding-comparison.png).
 
-Put numbered workspaces on the left. A short burnt-orange underline marks the
-current number against its blue highlight. The pager uses its usual hover
-style while the pointer is over a number. [Fedora pager preview](../../design-previews/kestrel/fedora-workspace-underline.png).
-Omit window miniatures and
-occupancy dots. Show running tasks from this workspace and let an app on
-another workspace appear with a small rust mark when it requests attention.
+Put numbered workspaces on the left. The blue background marks the current
+workspace. Omit window miniatures and occupancy dots. Show running tasks from
+this workspace and let an app on another workspace appear with a small rust
+mark when it requests attention.
 Clicking it should take you straight to that window.
 
 Keep the time centered with the short date immediately to its left on the same
@@ -101,10 +99,10 @@ history keep their full text. Chat and mail categories and the desktop’s usual
 messaging apps get the short preview. Critical alerts use Plasma’s normal layout.
 [Fedora message banner](../../design-previews/kestrel/fedora-message-banner.png).
 
-A one-pixel dusty-blue outline follows the focused floating or tiled window.
+A one-pixel burnt-orange outline (`#C86B34`) follows the focused floating or tiled window.
 Maximized and fullscreen apps have a plain edge. Bring a smaller window in
 front and the outline follows it, including over a fullscreen app.
 `dotfiles switch` enables the Kestrel Window Focus effect in KWin.
 When the effect first loads, it treats a window already filling the whole
 work area as maximized until KWin reports a resize or maximize change.
-[KCalc over fullscreen Dolphin on Fedora](../../design-previews/kestrel/fedora-window-focus.png).
+[KCalc over maximized Dolphin on Fedora](../../design-previews/kestrel/fedora-window-focus.png).

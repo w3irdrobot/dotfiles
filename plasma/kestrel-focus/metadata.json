@@ -3,7 +3,7 @@
     "KPlugin": {
         "Id": "kestrel-focus",
         "Name": "Kestrel Window Focus",
-        "Description": "Outline the focused floating or tiled window in dusty blue",
+        "Description": "Outline the focused floating or tiled window in burnt orange",
         "Category": "Appearance"
     },
     "X-KDE-Ordering": 90,
