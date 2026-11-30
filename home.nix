@@ -113,6 +113,28 @@ in
             '';
         ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.battery".source =
           link "plasma/kestrel-battery";
+        ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.messagepreviews" = {
+          source = ./plasma/kestrel-message-previews;
+          onChange = ''
+            if /usr/bin/systemctl --user --quiet is-active plasma-plasmashell.service; then
+              (
+                plugin=org.w3irdrobot.kestrel.messagepreviews
+                # KPackage caches the installed applets for the first 20 seconds of a session.
+                for attempt in {1..25}; do
+                  known=$(/usr/bin/qdbus-qt6 org.kde.plasmashell /PlasmaShell \
+                    org.kde.PlasmaShell.evaluateScript "print(knownWidgetTypes.includes('$plugin'))")
+                  if [[ "$known" == true ]]; then
+                    exec /usr/bin/gdbus emit --session --object-path /KPackage/Plasma/Applet \
+                      --signal org.kde.plasma.kpackage.packageUpdated "$plugin"
+                  fi
+                  sleep 1
+                done
+                echo "Plasma could not find $plugin" >&2
+                exit 1
+              )
+            fi
+          '';
+        };
       }
     ]
   );
@@ -220,6 +242,12 @@ in
   };
 
   home.activation = {
+    kestrelNotifications = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      notifications=(/usr/bin/kwriteconfig6 --notify --file plasmanotifyrc --group Notifications --key)
+      run "''${notifications[@]}" PopupPosition TopRight
+      run "''${notifications[@]}" PopupTimeout 4000
+      run "''${notifications[@]}" LowPriorityPopups --type bool true
+    '';
     kestrelSwitcher = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       tabbox=(/usr/bin/kwriteconfig6 --file kwinrc --group TabBox --key)
       run "''${tabbox[@]}" LayoutName kestrel
