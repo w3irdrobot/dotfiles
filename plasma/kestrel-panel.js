@@ -41,7 +41,7 @@ function configurePanel(panel) {
 
     const pager = widget(panel, "org.kde.plasma.pager");
     pager.currentConfigGroup = ["General"];
-    pager.writeConfig("displayedText", 0);
+    pager.writeConfig("displayedText", 2);
     pager.writeConfig("showWindowOutlines", false);
     pager.writeConfig("showWindowIcons", false);
 

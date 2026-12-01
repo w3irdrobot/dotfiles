@@ -1,0 +1,9 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "kestrel-workspace-numbers",
+        "Name": "Kestrel Workspace Numbers",
+        "Description": "Briefly show the panel's workspace numbers after switching desktops"
+    },
+    "X-Plasma-API": "declarativescript"
+}

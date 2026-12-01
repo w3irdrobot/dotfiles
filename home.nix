@@ -172,6 +172,10 @@ in
               substituteInPlace "$out/contents/ui/DigitalClock.qml" \
                 --replace-fail 'id: timeLabel' 'id: timeLabel
                               color: "#e5bf8d"'
+              cp ${./plasma/calendar}/* "$out/contents/ui/"
+              substituteInPlace "$out/contents/ui/CalendarView.qml" \
+                --replace-fail 'viewHeader.height: calendar.headerHeight' 'viewHeader.height: calendar.headerHeight
+                    CalendarPerch { monthView: parent }'
               jq '.KPackageStructure = "Plasma/Applet" | .KPlugin.Id = "org.w3irdrobot.kestrel.clock"
                 | .KPlugin.Name = "Kestrel Digital Clock"' metadata.json > "$out/metadata.json"
             '';
@@ -181,6 +185,7 @@ in
             /usr/bin/systemctl --user try-restart plasma-plasmashell.service
           fi
         '';
+        ".local/share/kwin/scripts/kestrel-workspace-numbers".source = ./plasma/kestrel-workspace-numbers;
         ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.messagepreviews" = {
           source = ./plasma/kestrel-message-previews;
           onChange = ''
@@ -318,6 +323,9 @@ in
   };
 
   home.activation = {
+    dolphinDetails = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      run ${pkgs.python3}/bin/python3 ${./plasma/dolphin-details.py}
+    '';
     kestrelFocus = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       run /usr/bin/kwriteconfig6 --file breezerc --group Common --key OutlineEnabled --type bool false
       run /usr/bin/kwriteconfig6 --file kwinrc --group Plugins --key kestrel-focusEnabled --type bool true
@@ -327,6 +335,9 @@ in
       run "''${notifications[@]}" PopupPosition TopRight
       run "''${notifications[@]}" PopupTimeout 4000
       run "''${notifications[@]}" LowPriorityPopups --type bool true
+    '';
+    kestrelWorkspaceNumbers = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      run /usr/bin/kwriteconfig6 --file kwinrc --group Plugins --key kestrel-workspace-numbersEnabled --type bool true
     '';
     kestrelSwitcher = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       tabbox=(/usr/bin/kwriteconfig6 --file kwinrc --group TabBox --key)
@@ -359,11 +370,13 @@ in
     '';
     # On a repeat switch the unit itself may be unchanged. Reapply the theme
     # in the running session even if the user has selected another wallpaper.
-    kestrelDesktop = lib.hm.dag.entryAfter [ "reloadSystemd" "kestrelSwitcher" "kestrelFocus" ] ''
-      if /usr/bin/systemctl --user --quiet is-active plasma-plasmashell.service; then
-        run /usr/bin/systemctl --user start kestrel-desktop.service
-      fi
-    '';
+    kestrelDesktop =
+      lib.hm.dag.entryAfter [ "reloadSystemd" "kestrelSwitcher" "kestrelFocus" "kestrelWorkspaceNumbers" ]
+        ''
+          if /usr/bin/systemctl --user --quiet is-active plasma-plasmashell.service; then
+            run /usr/bin/systemctl --user start kestrel-desktop.service
+          fi
+        '';
     sshPermissions = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       run chmod 0700 "$HOME/.ssh"
     '';

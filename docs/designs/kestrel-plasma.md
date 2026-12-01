@@ -73,8 +73,9 @@ maximized window’s title bar. Task buttons have 3 px of breathing room above
 and below their painted backgrounds. [Fedora comparison, before above and
 after below](../../design-previews/kestrel/panel-padding-comparison.png).
 
-Put numbered workspaces on the left. The blue background marks the current
-workspace. Omit window miniatures and occupancy dots. Show running tasks from
+The blue tile on the left marks the current workspace. Switching desktops shows
+the workspace numbers for one second. Switching again restarts the timer.
+Omit window miniatures and occupancy dots. Show running tasks from
 this workspace and let an app on another workspace appear with a small rust
 mark when it requests attention.
 Clicking it should take you straight to that window.
@@ -88,6 +89,12 @@ Networks in the English layout. Show the percentage even at full charge,
 with a small bolt while charging. Keep Bitwarden visible, put Element and
 Discord in the overflow, and leave the
 hidden-icons chevron at the far right.
+
+Click the clock to see the kestrel inspecting Wednesday in the calendar’s Days
+view. [Fedora calendar preview](../../design-previews/kestrel/fedora-calendar.png).
+
+Dolphin defaults to Details view with Name, Size, and Modified. Folders with
+their own saved view keep it when per-folder settings are enabled.
 
 Super opens KRunner in Plasma's floating position, horizontally centered about
 a third of the way down the active screen. A user service override scales the
