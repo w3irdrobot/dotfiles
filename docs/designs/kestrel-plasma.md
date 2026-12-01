@@ -66,7 +66,7 @@ Run `dotfiles switch` to apply the panel to every connected display. Plasma
 also applies it at login. If you plug in another display later, rerun
 `dotfiles switch` to configure it. The layout reuses an existing top panel or
 taskbar on each screen. It removes Kickoff and Peek at Desktop.
-[Fedora panel preview](../../design-previews/kestrel/fedora-gold-date-panel.png).
+[Fedora panel preview](../../design-previews/kestrel/fedora-gold-time-panel.png).
 
 Use the same 38 px panel on both displays, flush with the top edge. The
 lighter slate surface and a one-pixel blue-gray rule separate it from a
@@ -80,9 +80,10 @@ this workspace and let an app on another workspace appear with a small rust
 mark when it requests attention.
 Clicking it should take you straight to that window.
 
-Center the clock and set the short date immediately to its left in muted gold
-(`#E5BF8D`). The Kestrel clock uses KDE's Digital Clock from the pinned Plasma
-source so the date and time share one calendar button. Use compact type
+Center the clock. Use muted gold (`#E5BF8D`) for the time and the regular
+panel text color for the short date immediately to its left. The Kestrel clock
+uses KDE's Digital Clock from the pinned Plasma source so the date and time
+share one calendar button. Use compact type
 comparable to Dolphin's sidebar labels. Show the battery percentage before the
 system tray, even at full charge, with a small bolt while charging. Keep
 Bitwarden visible, put Element and Discord in the overflow, and leave the

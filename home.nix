@@ -152,11 +152,17 @@ in
               mv config.qml main.xml "$out/contents/config/"
               mv *.qml "$out/contents/ui/"
               substituteInPlace "$out/contents/ui/DigitalClock.qml" \
-                --replace-fail 'id: dateLabel' 'id: dateLabel
-                          color: "#e5bf8d"'
+                --replace-fail 'id: timeLabel' 'id: timeLabel
+                              color: "#e5bf8d"'
               jq '.KPackageStructure = "Plasma/Applet" | .KPlugin.Id = "org.w3irdrobot.kestrel.clock"
                 | .KPlugin.Name = "Kestrel Digital Clock"' metadata.json > "$out/metadata.json"
             '';
+        ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.clock".onChange = ''
+          if /usr/bin/systemctl --user --quiet is-active plasma-plasmashell.service; then
+            # An existing clock keeps its loaded QML after a packageUpdated signal.
+            /usr/bin/systemctl --user try-restart plasma-plasmashell.service
+          fi
+        '';
         ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.messagepreviews" = {
           source = ./plasma/kestrel-message-previews;
           onChange = ''
