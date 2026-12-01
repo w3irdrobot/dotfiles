@@ -1,11 +1,12 @@
 default:
     @just --list
 
-# Apply Home Manager, the lock-screen fade, and the Plasma Login wallpaper.
+# Apply Home Manager and the Kestrel lock, login and boot screens.
 switch:
     home-manager switch --flake .
     bash scripts/kestrel-lock-fade.sh
     bash scripts/kestrel-login-wallpaper.sh
+    bash scripts/kestrel-plymouth.sh
 
 # Update everything: Fedora packages, Flatpaks, pinned vendor apps, then nixpkgs
 # and Home Manager. Pulls first, and commits and pushes flake.lock if it moved.

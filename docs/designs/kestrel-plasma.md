@@ -16,12 +16,12 @@ command copies Map Peel to `/usr/local/share/wallpapers/` so the greeter can
 read it before sign-in. It sets the wallpaper keys in `/etc/plasmalogin.conf`.
 The first switch needs sudo for this machine-wide setting.
 
-The [disk-unlock illustration](../../design-previews/kestrel/disk-unlock-glide.png)
-is a preview of the opening scene. The bird glides in from the upper left
-toward the loose lower-right corner. The center stays clear for the passphrase.
-Fedora draws this prompt with
-Plymouth. Installing this scene would require a Plymouth theme and rebuilding
-the initramfs to include its artwork. [Fedora's Plymouth guide](https://fedoramagazine.org/howto-change-the-plymouth-theme/).
+At disk unlock, the bird glides toward the loose corner. Fedora's Plymouth
+passphrase field sits above center. [Fedora disk-unlock capture](../../design-previews/kestrel/fedora-disk-unlock.png).
+`dotfiles switch` installs the Kestrel theme using Fedora's Spinner controls
+and rebuilds the default boot kernel's initramfs with sudo. Future kernel
+installs pick up the selected theme. Subsequent switches skip the rebuild
+when the theme and artwork match. Reboot to see the opening scene.
 
 Views use the same dark slate as the terminal. Slightly lighter headers, sidebars
 and buttons separate controls from content. Selections pair a blue-gray fill
