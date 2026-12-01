@@ -1,28 +1,34 @@
 # Kestrel for KDE Plasma
 
 Kestrel uses slate window surfaces, warm off-white text and dusty blue for selections and focus.
-Burnt orange marks things that need attention. The desktop
-illustration shows a small kestrel peeling up a corner of a map to reveal the sky. On the lock screen, the
-bird has finished the job and is perched on the fold, leaving room in the center
-for the clock and unlock field. [Original Kestrel palette and color roles](https://github.com/w3irdrobot/silentpaymentsdirectory/blob/master/docs/theme.md).
+Burnt orange marks things that need attention. At sign-in, a little kestrel
+pulls back the map to reveal the sky. On the desktop he sits on the fold,
+looking pleased with himself. [Original Kestrel palette and color roles](https://github.com/w3irdrobot/silentpaymentsdirectory/blob/master/docs/theme.md).
 
 ## Colors and wallpapers
 
 Home Manager links the [KDE color scheme](../../files/plasma/.local/share/color-schemes/Kestrel.colors)
 and both wallpapers from the dotfiles checkout. Run `dotfiles switch` to select
-Kestrel and [Map Peel](../../files/wallpaper/.local/share/wallpapers/Kestrel-Map-Peel.png)
-in the running Plasma session and [Perched](../../files/wallpaper/.local/share/wallpapers/Kestrel-Perched.png)
-for the lock screen. The desktop picks up the same settings at Plasma login,
-including when you switch from a text console before signing in.
-Ghostty already has its own Kestrel theme.
+Kestrel and [Perched](../../files/wallpaper/.local/share/wallpapers/Kestrel-Perched.png)
+on the desktop and [Map Peel](../../files/wallpaper/.local/share/wallpapers/Kestrel-Map-Peel.png)
+on the lock screen. When Plasma Login is the active display manager, the same
+command copies Map Peel to `/usr/local/share/wallpapers/` so the greeter can
+read it before sign-in. It sets the wallpaper keys in `/etc/plasmalogin.conf`.
+The first switch needs sudo for this machine-wide setting.
+
+The [disk-unlock illustration](../../design-previews/kestrel/disk-unlock-peek.png)
+is a preview of the opening scene. The bird pokes his head through a small tear,
+leaving the center clear for the passphrase. Fedora draws this prompt with
+Plymouth. Installing this scene would require a Plymouth theme and rebuilding
+the initramfs to include its artwork. [Fedora's Plymouth guide](https://fedoramagazine.org/howto-change-the-plymouth-theme/).
 
 Views use the same dark slate as the terminal. Slightly lighter headers, sidebars
 and buttons separate controls from content. Selections pair a blue-gray fill
 with cream text. Dusty blue outlines mark keyboard focus. Folders use smoky blue-gray icons.
 [Window focus mockup](../../design-previews/kestrel/blue-window-focus.png) ·
-[Lock screen mockup](../../design-previews/kestrel/lock-screen-clock.png).
+[Early lock screen mockup](../../design-previews/kestrel/lock-screen-clock.png).
 
-In an isolated Fedora 45 session, Plasma loaded the scheme and Map Peel,
+In the original Fedora 45 preview, Plasma loaded the scheme and Map Peel,
 Dolphin drew the blue-gray folders and selection, and Ghostty loaded its
 existing Kestrel palette. Perched also loaded in the Plasma lock-screen
 tester. These captures show Fedora's stock panel and lock-screen clock.
@@ -44,7 +50,7 @@ has changed and neither check matches, the command reports the mismatch and
 stops. Review the patch against Fedora’s new `WallpaperFader` block.
 
 After an update, preview the result with `/usr/libexec/kscreenlocker_greet
---testing` and move the mouse to show the password field. The perched bird
+--testing` and move the mouse to show the password field. The pulling bird
 should stay easy to see and the clock and password field should stay crisp.
 To undo the edit until the next switch, run this from the dotfiles checkout:
 

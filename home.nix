@@ -274,7 +274,7 @@ in
         "/usr/bin/qdbus-qt6 org.kde.KWin /KWin org.kde.KWin.reconfigure"
         "/usr/bin/plasma-apply-colorscheme Kestrel"
         "/usr/bin/plasma-apply-desktoptheme Kestrel"
-        "/usr/bin/plasma-apply-wallpaperimage %h/.local/share/wallpapers/Kestrel-Map-Peel.png"
+        "/usr/bin/plasma-apply-wallpaperimage %h/.local/share/wallpapers/Kestrel-Perched.png"
         "${pkgs.python3.withPackages (ps: [ ps.dbus-python ])}/bin/python3 ${./plasma/krunner-shortcut.py}"
         (pkgs.writeShellScript "apply-kestrel-panel" ''
           panel=(/usr/bin/qdbus-qt6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript)
@@ -327,7 +327,7 @@ in
     kestrelLockWallpaper = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       run /usr/bin/kwriteconfig6 --file kscreenlockerrc \
         --group Greeter --group Wallpaper --group org.kde.image --group General \
-        --key Image "file://$HOME/.local/share/wallpapers/Kestrel-Perched.png"
+        --key Image "file://$HOME/.local/share/wallpapers/Kestrel-Map-Peel.png"
       run /usr/bin/kwriteconfig6 --file kscreenlockerrc \
         --group Greeter --key WallpaperPlugin org.kde.image
     '';
