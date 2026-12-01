@@ -95,6 +95,8 @@ launcher to 125%. Commands launched with KRunner's “Run in Terminal Window”
 action can inherit that scale. File matches are disabled.
 [Fedora launcher and tray preview](../../design-previews/kestrel/fedora-krunner.png).
 
+Super+Esc locks the session. To open System Monitor, press Super and type its name.
+
 ## Switching windows and notifications
 
 Tap Alt+Tab to return to the previous window. Hold Alt and press Tab to browse

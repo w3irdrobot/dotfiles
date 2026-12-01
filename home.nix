@@ -299,7 +299,7 @@ in
         "/usr/bin/plasma-apply-colorscheme Kestrel"
         "/usr/bin/plasma-apply-desktoptheme Kestrel"
         "/usr/bin/plasma-apply-wallpaperimage %h/.local/share/wallpapers/Kestrel-Perched.png"
-        "${pkgs.python3.withPackages (ps: [ ps.dbus-python ])}/bin/python3 ${./plasma/krunner-shortcut.py}"
+        "${pkgs.python3.withPackages (ps: [ ps.dbus-python ])}/bin/python3 ${./plasma/global-shortcuts.py}"
         (pkgs.writeShellScript "apply-kestrel-panel" ''
           panel=(/usr/bin/qdbus-qt6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript)
           # KPackage can keep the pre-switch applet list for 20 seconds after login.
