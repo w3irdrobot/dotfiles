@@ -1,6 +1,4 @@
 // Run inside plasmashell with the displays to configure connected.
-const batteryId = "org.w3irdrobot.kestrel.battery";
-
 function widget(panel, name) {
     return panel.widgets(name)[0] || panel.addWidget(name);
 }
@@ -65,20 +63,20 @@ function configurePanel(panel) {
 
     const tray = widget(panel, "org.kde.plasma.systemtray");
     configureTray(tray);
-    const battery = widget(panel, batteryId);
     const spacerId = "org.kde.plasma.panelspacer";
     const spacers = panel.widgets(spacerId).sort((a, b) => a.index - b.index);
     const left = spacers[0] || panel.addWidget(spacerId);
     const right = spacers[1] || panel.addWidget(spacerId);
-    for (const id of ["org.kde.plasma.kickoff", "org.kde.plasma.showdesktop"]) {
+    // Main Battery now lives inside the tray. Remove its old standalone panel instance.
+    for (const id of ["org.kde.plasma.kickoff", "org.kde.plasma.showdesktop", "org.w3irdrobot.kestrel.battery"]) {
         panel.widgets(id).forEach(item => item.remove());
     }
     const start = [pager, tasks, left, clock, right];
-    const managed = start.concat([battery, tray]).map(item => item.id);
+    const managed = start.concat([tray]).map(item => item.id);
     const extras = panel.widgets().filter(item => !managed.includes(item.id))
         .sort((a, b) => a.index - b.index);
     // Position everything before the tray. Plasma clamps a direct move to the last slot.
-    start.concat(extras, [battery]).forEach((item, index) => {
+    start.concat(extras).forEach((item, index) => {
         if (item.index !== index) item.index = index;
     });
 }

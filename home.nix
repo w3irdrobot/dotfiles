@@ -141,8 +141,26 @@ in
               'if (theme === "Kestrel") { theme = "default"; theme = "Kestrel"; }'
           fi
         '';
-        ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.battery".source =
-          link "plasma/kestrel-battery";
+        ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.mainbattery" = {
+          source = ./plasma/kestrel-battery;
+          onChange = ''
+            if /usr/bin/systemctl --user --quiet is-active plasma-plasmashell.service; then
+              /usr/bin/systemctl --user try-restart plasma-plasmashell.service
+            fi
+          '';
+        };
+        ".config/systemd/user/plasma-krunner.service.d/kestrel.conf" = {
+          text = ''
+            [Service]
+            Environment=QT_SCALE_FACTOR=1.25
+          '';
+          onChange = ''
+            if /usr/bin/systemctl --user --quiet is-active plasma-krunner.service; then
+              /usr/bin/systemctl --user daemon-reload
+              /usr/bin/systemctl --user try-restart plasma-krunner.service
+            fi
+          '';
+        };
         ".local/share/plasma/plasmoids/org.w3irdrobot.kestrel.clock".source =
           pkgs.runCommandLocal "kestrel-digital-clock" { nativeBuildInputs = [ pkgs.jq ]; }
             ''
@@ -322,6 +340,8 @@ in
       run "''${tabbox[@]}" ShowDesktopMode 0   # Only windows in the list
     '';
     kestrelRunner = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      run /usr/bin/kwriteconfig6 --notify --file krunnerrc --group General \
+        --key FreeFloating --type bool true
       for runner in baloosearch krunner_recentdocuments krunner_placesrunner locations; do
         run /usr/bin/kwriteconfig6 --notify --file krunnerrc --group Plugins \
           --key "''${runner}Enabled" --type bool false

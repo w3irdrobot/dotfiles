@@ -1,11 +1,13 @@
 {
     "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
-        "Id": "org.w3irdrobot.kestrel.battery",
-        "Name": "Kestrel Battery Percentage",
+        "Id": "org.w3irdrobot.kestrel.mainbattery",
+        "Name": "Main Battery",
         "Description": "Laptop charge percentage for the Kestrel panel",
         "Icon": "battery",
-        "Category": "System Information"
+        "Category": "System Information",
+        "EnabledByDefault": true
     },
-    "X-Plasma-API-Minimum-Version": "6.0"
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
 }
