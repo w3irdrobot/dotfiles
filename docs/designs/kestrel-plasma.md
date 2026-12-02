@@ -104,6 +104,17 @@ action can inherit that scale. File matches are disabled.
 
 Super+Esc locks the session. To open System Monitor, press Super and type its name.
 
+## Volume and screen brightness
+
+The volume and screen-brightness keys show a slim dusty-blue bar and a small
+percentage near the bottom center. A gold sun marks brightness. Muting shows
+“Audio Muted,” and amplified volume keeps Plasma’s warning colors.
+[Fedora volume and brightness popups](../../design-previews/kestrel/fedora-levels.png).
+
+On Fedora 45, Plasma Shell loads the popup from `org.kde.plasma.workspace.osd`.
+`dotfiles switch` installs a user service override that adds Kestrel’s version
+to the shell’s QML import path and restarts the running shell when it changes.
+
 ## Switching windows and notifications
 
 Tap Alt+Tab to return to the previous window. Hold Alt and press Tab to browse

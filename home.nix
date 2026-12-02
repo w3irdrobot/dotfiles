@@ -13,6 +13,24 @@ let
   # Links point at the checkout, not the Nix store, so edits apply immediately.
   link = path: config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${path}";
 
+  # Keep Fedora's native OSD window and patch the two level indicators it hosts.
+  osdImports = pkgs.runCommandLocal "kestrel-osd-imports" { } ''
+    module="$out/org/kde/plasma/workspace/osd"
+    mkdir -p "$module"
+    cd "$module"
+    tar -xf ${pkgs.kdePackages.plasma-workspace.src} --strip-components=3 \
+      --wildcards '*/shell/qml/Osd*.qml'
+    patch -p1 < ${./patches/kestrel-osd.patch}
+    cp ${./plasma/osd/LevelIndicator.qml} LevelIndicator.qml
+    ln -s /usr/lib64/qt6/qml/org/kde/plasma/workspace/osd/libplasmashell_osd.so .
+    cat > qmldir <<'EOF'
+    module org.kde.plasma.workspace.osd
+    plugin plasmashell_osd
+    Osd 254.0 Osd.qml
+    OsdItem 254.0 OsdItem.qml
+    EOF
+  '';
+
   # Mirror files/<tool>/ into $HOME with one link per file, like `stow --no-folding`.
   linkTree =
     tool:
@@ -158,6 +176,26 @@ in
             if /usr/bin/systemctl --user --quiet is-active plasma-krunner.service; then
               /usr/bin/systemctl --user daemon-reload
               /usr/bin/systemctl --user try-restart plasma-krunner.service
+            fi
+          '';
+        };
+        ".config/systemd/user/plasma-plasmashell.service.d/kestrel-osd.conf" = {
+          text =
+            let
+              plasmaShell = pkgs.writeShellScript "kestrel-plasmashell" ''
+                export QML_IMPORT_PATH="${osdImports}''${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
+                exec /usr/bin/plasmashell "$@"
+              '';
+            in
+            ''
+              [Service]
+              ExecStart=
+              ExecStart=${plasmaShell} --no-respawn
+            '';
+          onChange = ''
+            if /usr/bin/systemctl --user --quiet is-active plasma-plasmashell.service; then
+              /usr/bin/systemctl --user daemon-reload
+              /usr/bin/systemctl --user try-restart plasma-plasmashell.service
             fi
           '';
         };

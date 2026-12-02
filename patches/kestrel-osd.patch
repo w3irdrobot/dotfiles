@@ -1,0 +1,37 @@
+--- a/OsdItem.qml
++++ b/OsdItem.qml
+@@ -36,6 +36,21 @@
+
+     spacing: Kirigami.Units.largeSpacing
+
++    readonly property bool screenBrightness: icon === "video-display-brightness"
++    readonly property bool compactLevel: (showingProgress && (screenBrightness || icon.startsWith("audio-volume-")))
++                                         || icon === "audio-volume-muted"
++
++    LevelIndicator {
++        visible: root.compactLevel
++        Layout.fillWidth: true
++        brightness: root.screenBrightness
++        iconName: root.icon
++        level: root.showingProgress ? Number(root.osdValue) : 0
++        maximum: root.showingProgress ? root.osdMaxValue : 100
++        caption: root.showingProgress ? root.osdAdditionalText : ""
++        valueText: root.showingProgress ? root.formatPercent(level) : String(root.osdValue)
++    }
++
+     Kirigami.Icon {
+         id: iconItem
+         Layout.leftMargin: Kirigami.Units.smallSpacing // Left end spacing
+@@ -43,10 +58,11 @@
+         Layout.preferredHeight: Kirigami.Units.iconSizes.medium
+         Layout.alignment: Qt.AlignVCenter
+         source: root.icon + (Application.layoutDirection === Qt.RightToLeft ? "-rtl" : "")
+-        visible: valid
++        visible: valid && !root.compactLevel
+     }
+
+     ColumnLayout {
++        visible: !root.compactLevel
+         spacing: Kirigami.Units.smallSpacing
+
+         Layout.fillWidth: true
