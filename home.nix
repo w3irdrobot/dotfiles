@@ -81,6 +81,27 @@ in
   targets.genericLinux.enable = true;
   fonts.fontconfig.enable = true;
 
+  home.pointerCursor = {
+    enable = true;
+    name = "Kestrel-Cursors";
+    size = 24;
+    package =
+      pkgs.runCommandLocal "kestrel-cursors"
+        {
+          nativeBuildInputs = [
+            pkgs.python3
+            pkgs.librsvg
+            pkgs.xcursorgen
+          ];
+        }
+        ''
+          theme="$out/share/icons/Kestrel-Cursors"
+          mkdir -p "$theme/cursors"
+          cp ${./plasma/cursors}/index.theme "$theme/"
+          python3 ${./plasma/cursors}/build.py "$theme/cursors"
+        '';
+  };
+
   home.packages =
     with pkgs;
     [
@@ -340,6 +361,7 @@ in
       ExecStart = [
         "/usr/bin/qdbus-qt6 org.kde.KWin /KWin org.kde.KWin.reconfigure"
         "/usr/bin/plasma-apply-colorscheme Kestrel"
+        "/usr/bin/plasma-apply-cursortheme ${config.home.pointerCursor.name}"
         "/usr/bin/plasma-apply-desktoptheme Kestrel"
         "/usr/bin/plasma-apply-wallpaperimage %h/.local/share/wallpapers/Kestrel-Perched.png"
         "${pkgs.python3.withPackages (ps: [ ps.dbus-python ])}/bin/python3 ${./plasma/global-shortcuts.py}"

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <g id="feather">
+      <path d="M-1.25 0Q-1.85 3.5-1.15 5.6Q-.6 6.65 0 6.85Q1.6 6.15 1.55 3.8L1.15 0Z"
+            fill="#bc6c3d" stroke="#20252c" stroke-width=".74"/>
+      <path d="M-1.18 4Q0 4.5 1.2 4L1.05 5.15Q0 5.65-1.05 5.2Z" fill="#343337"/>
+      <path d="M-.94 5.4Q0 5.72 1 5.37Q.72 6.28 0 6.48Q-.62 6.18-.94 5.4Z" fill="#e5bf8d"/>
+    </g>
+  </defs>
+  <g transform="translate(11.8 17)">
+    <!-- tail feathers -->
+  </g>
+  <path d="M1 .95L15.5 12.95L10.4 13.15L13.25 17.8L10.25 19.22L7.35 14.4L3.1 18.45Z"
+        fill="#f8f4ec" stroke="#141b23" stroke-width="1.25" stroke-linejoin="round"/>
+</svg>

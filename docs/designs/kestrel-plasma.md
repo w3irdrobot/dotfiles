@@ -96,6 +96,10 @@ view. [Fedora calendar preview](../../design-previews/kestrel/fedora-calendar.pn
 Dolphin defaults to Details view with Name, Size, and Modified. Folders with
 their own saved view keep it when per-folder settings are enabled.
 
+The Kestrel pointer is plain ivory with a dark edge and defaults to 24 px. When an app asks for
+a wait or progress cursor, three rust-colored tail feathers flick and settle.
+Text, links, and resize handles use Breeze. [Cursor preview](../../design-previews/kestrel/cursor-tail-flick.gif).
+
 Super opens KRunner in Plasma's floating position, horizontally centered about
 a third of the way down the active screen. A user service override scales the
 launcher to 125%. Commands launched with KRunner's “Run in Terminal Window”
