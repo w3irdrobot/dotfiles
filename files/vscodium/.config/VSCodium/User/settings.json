@@ -13,7 +13,6 @@
     "editor.wrapOnEscapedLineFeeds": true,
     "editor.formatOnSave": true,
     "editor.minimap.showSlider": "always",
-    "editor.fontSize": 13,
     "workbench.editor.enablePreview": false,
     "explorer.confirmDragAndDrop": false,
     "security.workspace.trust.untrustedFiles": "open",
@@ -27,5 +26,6 @@
         "https://schemastore.azurewebsites.net/": true,
         "https://spec.openapis.org/": true,
         "https://www.schemastore.org/": true
-    }
+    },
+    "editor.fontSize": 15
 }
