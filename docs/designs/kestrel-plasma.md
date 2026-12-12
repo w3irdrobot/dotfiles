@@ -129,8 +129,8 @@ grid wraps when a row fills. `dotfiles switch` selects Kestrel Thumbnails in
 KWin. [Fedora Alt+Tab preview](../../design-previews/kestrel/fedora-alt-tab.png).
 
 Message banners appear at the upper right below the panel. Plasma shows the
-sender or channel supplied by the app and one line of the message. The default
-timeout is four seconds. Hover to pause it. Messages saved in notification
+sender or channel supplied by the app and up to three lines of the message. The
+default timeout is four seconds. Hover to pause it. Messages saved in notification
 history keep their full text. Chat and mail categories and the desktop’s usual
 messaging apps get the short preview. Critical alerts use Plasma’s normal layout.
 [Fedora message banner](../../design-previews/kestrel/fedora-message-banner.png).

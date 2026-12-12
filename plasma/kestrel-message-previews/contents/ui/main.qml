@@ -7,6 +7,8 @@ import plasma.applet.org.kde.plasma.notifications as Notifications
 PlasmoidItem {
     Plasmoid.status: PlasmaCore.Types.HiddenStatus
 
+    readonly property int messageLineLimit: 3
+
     // Electron clients don't always send a freedesktop notification category.
     readonly property list<string> messagingApps: [
         "discord", "com.discordapp.discord", "element", "im.riot.riot",
@@ -26,9 +28,9 @@ PlasmoidItem {
 
     function formatPopup(popup) {
         const nativeLimit = popup.modelInterface.maximumLineCount;
-        if (nativeLimit !== 1) {
+        if (nativeLimit !== messageLineLimit) {
             // A sender can replace a visible notification and change its urgency.
-            popup.modelInterface.maximumLineCount = Qt.binding(() => isMessage(popup) ? 1 : nativeLimit);
+            popup.modelInterface.maximumLineCount = Qt.binding(() => isMessage(popup) ? messageLineLimit : nativeLimit);
         }
     }
 

@@ -3,7 +3,7 @@
     "KPlugin": {
         "Id": "org.w3irdrobot.kestrel.messagepreviews",
         "Name": "Kestrel Message Previews",
-        "Description": "Show one line of chat and mail in notification banners",
+        "Description": "Show up to three lines of chat and mail in notification banners",
         "Icon": "preferences-desktop-notification",
         "Category": "System Information",
         "EnabledByDefault": true
