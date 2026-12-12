@@ -16,7 +16,6 @@
     colors = true
 [core]
     fileMode = false
-    excludesfile = ~/.gitignore_global
 [diff]
     external = difft
 [merge]
