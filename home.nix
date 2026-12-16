@@ -327,7 +327,8 @@ in
     find = "fd";
     lg = "lazygit";
     cat = "bat";
-    clip = "wl-copy";
+    # Avoid xdg-mime sniffing text as application/* (e.g. application/x-ruby) and omitting text/plain.
+    clip = "wl-copy --type text/plain";
     # Cloud and Kubernetes tools live in a devShell, not on PATH.
     cloud = "nix develop ${dotfiles}#cloud";
     # Repository tasks from anywhere: dotfiles switch, update, bootstrap.
