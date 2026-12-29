@@ -106,6 +106,7 @@ in
     with pkgs;
     [
       bat
+      bzip2
       difftastic
       dnsutils
       eza
