@@ -23,18 +23,6 @@
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-
-      # Slipway v0.2.0 still lists both workspace crates at 0.1.0 in Cargo.lock.
-      # Apply the same fix to Crane's dependency build and the app build.
-      fixSlipwayLock = {
-        postPatch = ''
-          sed -i '/^name = "slipway-\(app\|core\)"$/ { n; s/^version = "0.1.0"$/version = "0.2.0"/; }' Cargo.lock
-        '';
-      };
-      slipwayPackage = slipway.packages.${system}.slipway.overrideAttrs (old: {
-        inherit (fixSlipwayLock) postPatch;
-        cargoArtifacts = old.cargoArtifacts.overrideAttrs fixSlipwayLock;
-      });
     in
     {
       # The same home.nix for each account name I log in as. Home Manager only
@@ -48,7 +36,6 @@
             slipway.homeManagerModules.default
             ./home.nix
             {
-              programs.slipway.package = slipwayPackage;
               home.username = username;
               home.homeDirectory = "/home/${username}";
             }
