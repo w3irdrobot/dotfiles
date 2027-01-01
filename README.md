@@ -92,7 +92,7 @@ If you use Kestrel’s lighter lock screen, [recheck the fade after Plasma updat
 
 ## Other bits
 
-- Leave Slipway’s “Start Slipway at login” toggle off to avoid launching it twice.
+- Home Manager starts Slipway at login, so Slipway disables its “Start Slipway at login” toggle.
 - `tailscale-exit-node` lets you pick an online US Mullvad exit node or choose Random
   (needs a connected client with the Mullvad add-on).
 - `home-routes CONNECTION...` routes the other home subnets through the LAN
