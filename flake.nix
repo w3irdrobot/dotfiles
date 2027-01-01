@@ -7,10 +7,19 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    slipway = {
+      url = "github:w3irdrobot/slipway";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { nixpkgs, home-manager, ... }:
+    {
+      nixpkgs,
+      home-manager,
+      slipway,
+      ...
+    }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -24,6 +33,7 @@
         home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
           modules = [
+            slipway.homeManagerModules.default
             ./home.nix
             {
               home.username = username;
