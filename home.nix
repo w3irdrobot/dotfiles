@@ -77,6 +77,11 @@ in
 
   programs.home-manager.enable = true;
 
+  programs.slipway = {
+    enable = true;
+    autostart.enable = true;
+  };
+
   # Fedora integration: XDG_DATA_DIRS for desktop entries, fonts, and completions.
   targets.genericLinux.enable = true;
   fonts.fontconfig.enable = true;

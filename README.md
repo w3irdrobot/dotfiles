@@ -38,7 +38,8 @@ exact commands.
 | Env vars, aliases, `~/.bashrc` | `home.nix`, `shell/` | Home Manager; Bash-only bits (prompt, functions) in `shell/` |
 | Config files | `files/<tool>/` | Linked into `$HOME` by Home Manager, pointing at this checkout |
 | kubectl, helm, k9s, kubie, opentofu, aws, gcloud, lazydocker | `flake.nix` | `cloud` devShell |
-| Brave, Ghostty, VSCodium, Tailscale | `repos/`, `bootstrap.sh` | Vendor RPM repos and COPRs |
+| Brave, Ghostty, VSCodium, Tailscale CLI and daemon | `repos/`, `bootstrap.sh` | Vendor RPM repos and COPRs |
+| [Slipway](https://github.com/w3irdrobot/slipway) (Tailscale tray app) | `flake.nix`, `home.nix` | Home Manager starts `slipway --minimized` at graphical login via systemd |
 | Bitwarden, Discord, Proton Mail, Signal | `pins.sh`, `scripts/vendor-pins.sh` | Pinned vendor downloads, checksum (and signature where published) verified |
 | Telegram, Spotify, Gear Lever, Element | `bootstrap.sh` | User Flathub |
 | System76 drivers and power | `bootstrap.sh` | COPR, only on System76 hardware |
@@ -91,7 +92,8 @@ If you use Kestrel’s lighter lock screen, [recheck the fade after Plasma updat
 
 ## Other bits
 
-- `tailscale-exit-node` picks a random online US Mullvad exit node via Tailscale
+- Leave Slipway’s “Start Slipway at login” toggle off to avoid launching it twice.
+- `tailscale-exit-node` lets you pick an online US Mullvad exit node or choose Random
   (needs a connected client with the Mullvad add-on).
 - `home-routes CONNECTION...` routes the other home subnets through the LAN
   gateway even with an exit node on. NetworkManager keeps it; run once per
