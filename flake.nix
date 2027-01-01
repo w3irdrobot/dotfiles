@@ -8,7 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     slipway = {
-      url = "github:w3irdrobot/slipway";
+      url = "github:w3irdrobot/slipway/v0.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
