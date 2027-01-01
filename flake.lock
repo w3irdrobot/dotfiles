@@ -106,15 +106,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798817799,
-        "narHash": "sha256-ZFG0YE75jampZoE6MdsXpOG3eG6GCzlS/w2+wRnG13g=",
+        "lastModified": 1798818170,
+        "narHash": "sha256-bH4uIInByeCcQ1PGlYHmUxnYeG55jevMw0C92E4BPKs=",
         "owner": "w3irdrobot",
         "repo": "slipway",
-        "rev": "4931a1ce6e97c0b533657a1915ca1116c066d0ee",
+        "rev": "4a901b27a9e751682457a0792846d1cf5a6ca5cf",
         "type": "github"
       },
       "original": {
         "owner": "w3irdrobot",
+        "ref": "v0.2.0",
         "repo": "slipway",
         "type": "github"
       }
